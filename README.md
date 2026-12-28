@@ -1,16 +1,50 @@
+<p align="center"><img src="assets/logo.png" width="88" height="88" alt="Paper Defense Student"></p>
+
 # Paper Defense Student
 
-**You ask the questions. Codex defends the paper.** · [中文指南](README.zh-CN.md) · [Try the rehearsal](REHEARSAL.md)
+[简体中文](README.zh-CN.md) · [Download Free v1.0.0](https://github.com/wangkaige0830-alt/paper-defense-student/archive/refs/tags/v1.0.0.zip) · **[Buy Pro on Agensi · US$9.90 once](https://www.agensi.io/skills/paper-defense-student-pro)**
 
-An independent Codex skill for supervisor-led thesis defences, research meetings and close reading. Interrupt a presentation, ask for the denominator behind a number, or challenge a conclusion. The student should cite the exact source, explain the calculation and admit when evidence runs out.
+Practise a thesis defence in English or Chinese with Codex. **Free** puts you in the supervisor’s chair. Ask Codex to defend a paper and show where each claim comes from. **Pro** also lets you take the student’s seat and practise answering follow-up questions.
 
-> **Supervisor** — Did every site reach 90% coverage?<br>
-> **Student** — No. Under Eq. (1), site A covered 1 of 2 observations and B covered 8 of 8. Pooling gives 9/10, but averaging the two rates gives 75%. Table 1 mislabels the aggregate.<br>
-> *Fictional example from this repository.*
+## Free vs Pro
 
-## Install
+| What you want to do | Free · MIT | Pro · one-time purchase |
+| --- | --- | --- |
+| Interrupt a presentation and ask for sources | Yes | Yes |
+| Work through equations, inspect code and recalculate a table entry from your files | Yes | Yes |
+| Review a session | In-chat recap of corrections and open questions | Recap plus scored feedback and a revision plan |
+| Practise as the student | You lead the questioning | Examiner or five simulated committee perspectives, one question at a time |
+| Improve an answer | Ask for a different explanation | Get targeted hints, then try a fresh question without help |
+| Practise in English | English or bilingual explanations | Separate feedback on scientific accuracy and English phrasing |
+| Save and resume | Use the conversation history | Optional session records, evidence matrix, question bank and reports |
 
-Extract the source or clone the repository. From the directory containing install.py, run with Python 3.9+ (standard library only).
+**[Get Pro on Agensi for US$9.90](https://www.agensi.io/skills/paper-defense-student-pro)** · [Try the free rehearsal](REHEARSAL.md)
+
+This repository and its installer contain only the free edition. Pro is a separate beta product. One model simulates the committee. Practice scores cannot predict a pass. Structured exports require Python 3.9+ and PDF export also requires ReportLab. Your AI provider’s usage charges may apply to either edition.
+
+## One table, two ways to practise
+
+The [fictional paper](examples/paper.md) reports 90% coverage. Can you defend that number using the [ten observations](examples/predictions.csv)?
+
+**Free · You question the student**
+
+> **You** — Did both sites reach 90% coverage?
+>
+> **Codex** — No. Under Equation 1, site A covered 1 of 2 observations and site B covered 8 of 8. Pooling gives 9/10, or 90%. Table 1 says each site has equal weight, which gives (50% + 100%)/2 = 75%.
+
+**Pro · You answer the examiner**
+
+> **Codex** — How did you get 90%?
+>
+> **You** — Nine of the ten observations fell inside their intervals.
+>
+> **Codex** — Site B supplied eight observations. How much weight did your calculation give it, and how much does the table say it should get?
+
+Pro can also audit a claim, teach a difficult passage or run an English rehearsal. In formal mode it saves feedback for the debrief.
+
+## Install Free
+
+[Download the free ZIP](https://github.com/wangkaige0830-alt/paper-defense-student/archive/refs/tags/v1.0.0.zip) and extract it, or clone this repository. From the directory containing install.py, run with Python 3.9+ (standard library only).
 
 | Scope | Windows | macOS / Linux |
 | --- | --- | --- |
@@ -19,7 +53,7 @@ Extract the source or clone the repository. From the directory containing instal
 
 Alternatively copy the entire [paper-defense-student](skills/paper-defense-student) folder into ~/.agents/skills/ or the project's .agents/skills/ directory. The file directly under the installed folder must be SKILL.md. The installer copies four files and refuses to replace an existing folder. To upgrade, move the prior folder outside skill discovery paths first. To uninstall, remove only the installed paper-defense-student folder.
 
-## Start in Codex
+## Start in Codex with Free
 
 Open the project and use a new conversation. Replace filenames with your own.
 
@@ -37,4 +71,4 @@ The skill defaults to read-only inspection, has no bundled network client and as
 
 Run `python3 -B -m unittest discover -s tests -v` (Windows uses `py -3`). Tests cover installation, references and arithmetic. Use [manual checks](REHEARSAL.md) for model behaviour. Contributions should include a minimal synthetic example with expected evidence. Never submit private manuscripts, paths or logs.
 
-Released under the [MIT License](LICENSE). This independent project is unaffiliated with OpenAI.
+The free edition is released under the [MIT License](LICENSE). This independent project is unaffiliated with OpenAI.
